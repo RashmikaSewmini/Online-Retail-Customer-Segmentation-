@@ -1,158 +1,255 @@
-# Online-Retail-Customer-Segmentation-
-This project applies unsupervised machine learning techniques to the Online Retail dataset to identify customer purchasing patterns and perform customer segmentation.  The main objective is to understand customer behaviour using Recency, Frequency, and Monetary (RFM) analysis and explore different clustering algorithms.
-Dataset
+# Online Retail Customer Segmentation Using Unsupervised Machine Learning
 
-Source: UCI Machine Learning Repository – Online Retail Dataset
+## Project Overview
 
-Original records: 541,909
+This project explores customer purchasing behaviour in an online retail
+business using **RFM analysis** and unsupervised machine learning. The
+goal is to identify groups of customers with similar purchasing patterns
+and investigate unusual customer behaviour.
 
-Features: 8
+The project uses the UCI Online Retail dataset and explores three
+clustering approaches:
 
-Unique customers before cleaning: 4,372
+-   K-Means clustering
+-   Hierarchical (Agglomerative) clustering
+-   DBSCAN
 
-The dataset contains transactions from a UK-based online retailer.
+> **Project status:** In progress. PCA and further model comparison are
+> planned.
 
-Technologies Used
+## Dataset
 
-Python
+-   **Source:** [UCI Machine Learning Repository -- Online
+    Retail](https://archive.ics.uci.edu/dataset/352/online+retail)
+-   **Original records:** 541,909
+-   **Original features:** 8
+-   **Unique customers before cleaning:** 4,372
 
-Pandas
+The dataset contains transactions from a UK-based online retailer
+between December 2010 and December 2011.
 
-NumPy
+Download the dataset from the UCI link above. Do not commit the original
+dataset to this repository unless you have checked its size and the
+dataset's usage terms.
 
-Matplotlib
+## Technologies and Libraries
 
-Seaborn
+-   Python
+-   Jupyter Notebook
+-   Pandas
+-   NumPy
+-   Matplotlib
+-   Seaborn
+-   Scikit-learn
+-   SciPy
+-   OpenPyXL
 
-Scikit-learn
+## Project Workflow
 
-SciPy
+### 1. Data Understanding
 
-Jupyter Notebook
+-   Loaded and inspected the dataset.
+-   Examined dimensions, data types, and descriptive statistics.
+-   Identified unique customers, invoices, and products.
+-   Investigated cancelled invoices, negative quantities, invalid
+    prices, missing values, and duplicate records.
 
-Project Workflow
+### 2. Data Cleaning
 
-1. Data Understanding
+The cleaning workflow included:
 
-Dataset exploration
+-   Removing exact duplicate rows.
+-   Separating cancelled invoices.
+-   Excluding transactions without a Customer ID from customer-level
+    analysis.
+-   Excluding non-positive quantities and prices.
+-   Creating a `TotalAmount` feature using `Quantity × UnitPrice`.
+-   Investigating unusual quantities, prices, and special stock codes
+    rather than automatically treating every unusual record as an error.
 
-Statistical analysis
+For the merchandise-focused RFM analysis, postage and bank-charge stock
+codes were excluded. The `M` (Manual) stock code was retained pending
+further investigation.
 
-Missing value identification
+### 3. Exploratory Data Analysis
 
-Duplicate transaction analysis
+Explored transaction and customer-level patterns, including:
 
-Identification of cancelled transactions
+-   Purchase quantities and unit prices.
+-   Transaction values.
+-   Customer purchasing behaviour.
+-   Unusually large purchases and potential outliers.
 
-2. Data Cleaning
+### 4. RFM Analysis
 
-Removed duplicate records
+Customer behaviour was summarized using three metrics:
 
-Handled cancelled transactions
+-   **Recency:** Number of days since the customer's most recent
+    purchase.
+-   **Frequency:** Number of unique invoices associated with the
+    customer.
+-   **Monetary:** Total transaction value associated with the customer.
 
-Removed records without Customer IDs
+The RFM features were log-transformed using `log1p` and standardized
+with `StandardScaler` before distance-based clustering.
 
-Handled invalid quantities and prices
+### 5. K-Means Clustering
 
-Created TotalAmount feature
+The K-Means experiments included:
 
-3. Exploratory Data Analysis
+-   Testing different values of K.
+-   Using the elbow method and inertia.
+-   Evaluating silhouette scores.
+-   Comparing cluster profiles using RFM statistics.
 
-Customer purchasing behaviour
+**K = 4** was selected as a candidate because it provided interpretable
+customer segments, although K = 2 had the highest silhouette score among
+the tested values. The elbow was not sharply defined, so the choice was
+treated as a business-oriented decision rather than a definitive
+mathematical optimum.
 
-Transaction analysis
+The four candidate segments were interpreted as:
 
-Product and revenue analysis
+-   Champions
+-   Inactive / At-risk Customers
+-   Regular Customers
+-   Recent / Occasional Customers
 
-Outlier investigation
+### 6. Hierarchical Clustering
 
-4. RFM Analysis
+The hierarchical clustering study covers:
 
-Calculated three customer-level metrics:
+-   Agglomerative clustering.
+-   Linkage methods, including Ward linkage.
+-   Dendrogram interpretation.
+-   Cutting the hierarchy to obtain a selected number of clusters.
 
-Recency: How recently a customer purchased.
+The practical analysis and comparison are still to be completed.
 
-Frequency: How frequently a customer purchased.
+### 7. DBSCAN
 
-Monetary: How much a customer spent.
+DBSCAN was used to investigate density-based customer groups and unusual
+observations.
 
-Applied log transformation and StandardScaler to prepare features for distance-based clustering.
+The work included:
 
-5. K-Means Clustering
+-   Understanding `eps` and `min_samples`.
+-   Using a k-distance graph to help choose `eps`.
+-   Comparing parameter combinations using silhouette scores.
+-   Measuring the number and percentage of noise points.
+-   Profiling the resulting customer groups.
 
-Elbow method
+A tested configuration of `eps = 0.6` and `min_samples = 5` produced:
 
-Silhouette score
+-   **Clusters:** 2
+-   **Noise points:** 36
+-   **Noise percentage:** 0.83%
+-   **Silhouette score:** 0.574
 
-Cluster evaluation
+The two clusters contained 4,294 and 7 customers respectively. The 36
+noise points showed unusual purchasing patterns relative to the density
+structure. Noise points are not automatically errors; they may represent
+genuine unusual or wholesale purchasing behaviour.
 
-Customer segment profiling
+## Current Findings
 
-Selected K=4 as a candidate based on business interpretability.
+-   K-Means produced four candidate segments that were more detailed and
+    easier to use for business-oriented customer segmentation.
+-   DBSCAN identified a large main customer group, a small
+    high-frequency/high-value group, and a small set of noise
+    observations.
+-   DBSCAN's silhouette score was higher for the selected configuration,
+    but silhouette alone does not establish that it is the best business
+    segmentation.
+-   The clustering methods serve different purposes and should be
+    compared using both statistical measures and business
+    interpretability.
 
-6. Hierarchical Clustering
+## Repository Structure
 
-Agglomerative clustering
+``` text
+online-retail-customer-segmentation/
+├── data/
+│   └── README.md
+├── notebooks/
+│   └── online_retail_customer_segmentation.ipynb
+├── images/
+├── src/
+│   └── README.md
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
 
-Ward linkage
+Update the notebook filename and folders if your actual repository uses
+a different structure.
 
-Dendrogram analysis
+## Installation and Usage
 
-7. DBSCAN Clustering
+1.  Clone this repository:
 
-K-distance analysis
+    ``` bash
+    git clone https://github.com/YOUR_USERNAME/online-retail-customer-segmentation.git
+    cd online-retail-customer-segmentation
+    ```
 
-Epsilon and minimum samples tuning
+2.  (Recommended) Create and activate a virtual environment:
 
-Noise detection
+    ``` bash
+    python -m venv .venv
+    ```
 
-Customer cluster profiling
+    Windows PowerShell:
 
-Key Findings
+    ``` powershell
+    .venv\Scripts\Activate.ps1
+    ```
 
-K-Means
+3.  Install dependencies:
 
-Identified four candidate customer segments:
+    ``` bash
+    pip install -r requirements.txt
+    ```
 
-Champions
+4.  Download the Online Retail dataset from the [UCI dataset
+    page](https://archive.ics.uci.edu/dataset/352/online+retail).
 
-Inactive / At-risk Customers
+5.  Place the downloaded Excel file in the `data/` directory and update
+    the notebook's file path if necessary.
 
-Regular Customers
+6.  Start Jupyter:
 
-Recent / Occasional Customers
+    ``` bash
+    jupyter notebook
+    ```
 
-DBSCAN
+7.  Open the notebook in the `notebooks/` directory and run the cells in
+    order.
 
-The selected configuration was:
+## Requirements
 
-Epsilon: 0.6
+A starter `requirements.txt` can contain:
 
-Minimum Samples: 5
+``` text
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+scipy
+openpyxl
+jupyter
+```
 
-Number of clusters: 2
+## Planned Work
 
-Noise points: 36
+-   Complete and evaluate the hierarchical clustering practical.
+-   Study Principal Component Analysis (PCA).
+-   Compare clustering methods using appropriate evaluation measures.
+-   Refine customer segment interpretations.
+-   Improve the notebook, visualizations, and project documentation.
 
-Silhouette score: 0.574
+## Author
 
-DBSCAN identified a small group of unusual purchasing patterns and a separate group of highly frequent, high-value customers.
-
-Project Status
-
-In progress. Further work includes PCA, dimensionality reduction, comparison of clustering algorithms, and final customer segmentation insights.
-
-How to Run
-
-Clone this repository.
-
-Install the required dependencies.
-
-Download the dataset from the UCI Machine Learning Repository.
-
-Place the dataset in the appropriate data directory.
-
-Open the Jupyter Notebook and run the cells.
-
-pip install -r requirements.txt
-jupyter notebook
+Computer Engineering Graduate \| Aspiring Data Scientist / AI-ML
+Engineer
