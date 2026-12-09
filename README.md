@@ -248,8 +248,3 @@ jupyter
 -   Compare clustering methods using appropriate evaluation measures.
 -   Refine customer segment interpretations.
 -   Improve the notebook, visualizations, and project documentation.
-
-## Author
-
-Computer Engineering Graduate \| Aspiring Data Scientist / AI-ML
-Engineer
